@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Mama — 每天一段英语口语</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#FF7A59;--primary-soft:#FFF0EB;
+  --accent:#F59E0B;--accent-soft:#FFF5E6;
+  --teal:#0D9488;--teal-soft:#E8F7F4;
+  --purple:#7C3AED;--purple-soft:#EDE9FE;
+  --text:#2D3436;--text-soft:#636E72;
+  --bg:#FAFAF8;--white:#FFFFFF;--border:#F0EDE8;
+  --radius:16px;--radius-sm:10px;
+  --shadow:0 4px 20px rgba(255,122,89,0.08);
+  --shadow-lg:0 8px 30px rgba(255,122,89,0.12);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;padding-bottom:calc(80px+var(--safe-bottom));-webkit-tap-highlight-color:transparent}
+
+/* ===== Header ===== */
+.app-header{background:var(--white);padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.app-header h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.app-header .back-btn{display:none;background:none;border:none;font-size:22px;color:var(--text);cursor:pointer;padding:4px 8px;border-radius:8px}
+.app-header .back-btn:active{background:var(--border)}
+.app-header .brand{display:flex;align-items:center;gap:8px}
+.app-header .brand-dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:700}
+
+/* ===== Home ===== */
+.home-page{padding:18px 16px calc(70px+var(--safe-bottom))}
+.home-hero{background:linear-gradient(135deg,#FFF6E0 0%,#FFEFC9 100%);border-radius:var(--radius);padding:20px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(218,165,32,0.12);transform:rotate(-0.3deg)}
+.home-hero h2{font-size:19px;font-weight:700;margin-bottom:4px;line-height:1.4}
+.home-hero p{font-size:12.5px;color:var(--text-soft);line-height:1.6}
+
+.quick-actions{display:flex;gap:10px;margin-bottom:18px;align-items:stretch}
+.quick-btn{flex:1;padding:12px 10px;border-radius:var(--radius-sm);cursor:pointer;text-align:center;transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px 10px rgba(0,0,0,0.08)}
+.quick-btn:active{transform:scale(0.97)}
+.quick-btn:nth-child(2){background:linear-gradient(135deg,#FFE8CC 0%,#FFDDB4 100%);transform:rotate(-0.4deg)}
+.quick-btn:nth-child(3){background:linear-gradient(135deg,#FFE4B5 0%,#FFD9A0 100%);transform:rotate(0.3deg)}
+.quick-btn .qb-icon{font-size:22px}
+.quick-btn .qb-label{font-size:12px;font-weight:700;color:#5D4037}
+.quick-btn .qb-sub{font-size:10px;color:#8D6E63}
+
+.scene-icons-strip{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(135deg,#FFF0D4 0%,#FFE4B8 100%);border-radius:var(--radius-sm);padding:12px 10px;box-shadow:0 3px 10px rgba(218,165,32,0.12);transform:rotate(0.5deg);cursor:pointer}
+.scene-icons-strip:active{transform:scale(0.97)}
+.scene-strip-icon{font-size:22px}
+.scene-strip-label{font-size:12px;font-weight:700;color:#5D4037}
+.scene-strip-sub{font-size:10px;color:#8D6E63}
+.scene-strip-icons{display:flex;gap:3px;margin-top:4px}
+.scene-strip-icons span{font-size:13px;background:rgba(255,255,255,0.7);width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+
+.today-card{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--primary);padding:16px;margin-bottom:18px;box-shadow:var(--shadow-lg);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:14px}
+.today-card:active{transform:scale(0.98)}
+.today-day-num{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.today-info{flex:1;min-width:0}
+.today-info .today-label{font-size:11px;color:var(--primary);font-weight:600;margin-bottom:2px}
+.today-info .today-title{font-size:15px;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-info .today-scene{font-size:12px;color:var(--text-soft)}
+.today-info .today-level{font-size:11px;color:var(--teal);font-weight:600;margin-top:2px}
+.today-arrow{font-size:18px;color:var(--text-soft);flex-shrink:0}
+
+.section-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.section-title .badge{font-size:11px;background:var(--teal-soft);color:var(--teal);padding:2px 8px;border-radius:20px;font-weight:500}
+
+.duration-card{background:linear-gradient(135deg,#FFF9F0 0%,#FFEDCC 100%);border-radius:var(--radius);padding:20px 18px;text-align:center;margin-bottom:14px;box-shadow:0 3px 12px rgba(218,165,32,0.15);transform:rotate(-0.2deg)}
+.duration-label{font-size:12px;color:#8D6E63;font-weight:600;margin-bottom:6px;letter-spacing:0.5px}
+.duration-number{font-size:52px;font-weight:800;color:#4E342E;line-height:1;letter-spacing:-1px}
+.duration-unit{font-size:13px;color:#8D6E63;margin-top:4px}
+
+.motivation-block{background:linear-gradient(135deg,#FFF3E0 0%,#FFE0B2 100%);border-radius:var(--radius);padding:28px 24px;margin:18px 0;box-shadow:0 3px 12px rgba(255,152,0,0.12);transform:rotate(0.3deg)}
+.motivation-en{font-size:20px;font-weight:700;font-style:italic;color:#4E342E;line-height:1.5;text-align:center;margin-bottom:6px}
+.motivation-zh{font-size:13px;color:#6D4C41;line-height:1.6;text-align:center}
+
+.start-btn{display:block;width:100%;padding:15px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#FF9F43 0%,#FF8044 100%);color:#fff;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:0.5px;box-shadow:0 5px 18px rgba(255,122,89,0.3);transition:all 0.15s;margin-top:4px;transform:rotate(-0.3deg)}
+.start-btn:active{transform:scale(0.97) rotate(-0.3deg)}
+
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.scene-card{background:var(--white);border-radius:var(--radius);padding:18px 14px;text-align:center;cursor:pointer;border:1.5px solid var(--border);transition:all 0.2s;box-shadow:var(--shadow)}
+.scene-card:active{transform:scale(0.97);border-color:var(--primary)}
+.scene-card .scene-icon{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.scene-icon.morning{background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+.scene-icon.eat{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.scene-icon.play{background:linear-gradient(135deg,#F3E5F5,#E1BEE7)}
+.scene-icon.out{background:linear-gradient(135deg,#E0F7FA,#B2EBF2)}
+.scene-icon.bath{background:linear-gradient(135deg,#ECEFF1,#CFD8DC)}
+.scene-icon.bed{background:linear-gradient(135deg,#EDE7F6,#D1C4E9)}
+.scene-card .scene-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.scene-card .scene-count{font-size:11px;color:var(--text-soft)}
+.scene-card .scene-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;margin-top:6px;font-weight:500}
+.scene-tag.p0{background:#FFF0EB;color:var(--primary)}
+.scene-tag.p1{background:var(--accent-soft);color:#E8940A}
+.scene-tag.p2{background:var(--border);color:var(--text-soft)}
+
+/* Level legend */
+.level-legend{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);padding:14px 16px;margin-bottom:22px}
+.level-legend .ll-title{font-size:13px;font-weight:600;margin-bottom:8px}
+.ll-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:12px;color:var(--text-soft);line-height:1.5}
+.ll-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ll-dot.l1{background:var(--teal)}
+.ll-dot.l2{background:var(--accent)}
+.ll-dot.l3{background:var(--primary)}
+.ll-text strong{color:var(--text);font-weight:600}
+
+/* ===== Scene Page ===== */
+.scene-page{padding:16px}
+.scene-header{background:linear-gradient(135deg,#FFF6E0 0%,#FFEFC9 100%);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 3px 12px rgba(218,165,32,0.12);transform:rotate(-0.2deg)}
+.scene-header h2{font-size:17px;font-weight:700;color:#4E342E}
+.scene-header p{font-size:12px;color:#8D6E63}
+.scene-progress{display:flex;align-items:center;gap:8px;margin-top:2px}
+.scene-progress-bar{flex:1;height:6px;background:rgba(255,255,255,0.6);border-radius:3px;overflow:hidden}
+.scene-progress-fill{height:100%;background:linear-gradient(90deg,#FF9F43,#FF8044);border-radius:3px;transition:width 0.4s}
+.scene-progress-text{font-size:11px;color:#6D4C41;font-weight:600}
+
+.day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:20px}
+.day-cell{background:var(--white);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;transition:all 0.15s;border:1.5px solid var(--border);position:relative}
+.day-cell:active{transform:scale(0.95)}
+.day-cell.done{border-color:#A5D6A7;background:linear-gradient(135deg,#F1F8E9,#DCEDC8)}
+.day-cell.current{border-color:var(--accent);background:linear-gradient(135deg,#FFF8E1,#FFFDE7);box-shadow:0 4px 14px rgba(245,158,11,0.2)}
+.day-cell.locked{opacity:0.4;cursor:not-allowed}
+.day-cell .day-badge{font-size:10px;font-weight:700;color:var(--text-soft);margin-bottom:4px;letter-spacing:0.3px}
+.day-cell .day-num{font-size:22px;font-weight:800;color:#4E342E;line-height:1;margin-bottom:6px}
+.day-cell.done .day-num{color:#2E7D32}
+.day-cell.current .day-num{color:var(--accent)}
+.day-cell .day-emoji{font-size:18px;margin-bottom:4px}
+.day-cell .day-status{font-size:9px;color:var(--text-soft);font-weight:500}
+.day-cell.done .day-status{color:#2E7D32;font-weight:600}
+.day-cell.current .day-status{color:var(--accent);font-weight:600}
+.day-cell .day-lock{font-size:14px;margin-bottom:2px}
+
+.day-list{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.day-card{background:var(--white);border-radius:var(--radius-sm);border:1.5px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:var(--shadow);transition:all 0.15s}
+.day-card:active{transform:scale(0.98);border-color:var(--primary)}
+.day-card.done{border-color:var(--teal);background:var(--teal-soft)}
+.dc-left{display:flex;align-items:center;gap:8px;min-width:58px}
+.dc-num{min-width:34px;height:34px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text-soft);flex-shrink:0;padding:0 4px;white-space:nowrap}
+.dc-num.done{background:var(--teal);color:#fff}
+.dc-num.current{background:var(--primary);color:#fff}
+.dc-num.locked{background:var(--border);color:#ccc}
+.dc-day-label{font-size:10px;color:var(--text-soft);font-weight:500}
+.dc-info{flex:1;min-width:0}
+.dc-info .dc-title{font-size:14px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-info .dc-sub{font-size:11px;color:var(--text-soft)}
+.dc-level-tag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;flex-shrink:0}
+.dc-level-tag.l1{background:var(--teal-soft);color:var(--teal)}
+.dc-level-tag.l2{background:var(--accent-soft);color:#E8940A}
+.dc-level-tag.l3{background:var(--primary-soft);color:var(--primary)}
+
+/* ===== Day Detail ===== */
+.day-detail-page{padding:14px 16px 20px}
+.detail-scene-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-soft);padding:4px 0 12px}
+.detail-scene-bar .arrow{font-size:11px}
+
+.detail-header{background:var(--white);border-radius:var(--radius);padding:18px 18px 16px;border:1.5px solid var(--border);box-shadow:var(--shadow);margin-bottom:14px}
+.detail-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.detail-title-row h2{font-size:16px;font-weight:700;line-height:1.3}
+.detail-meta-row{display:flex;gap:10px;font-size:11px;color:var(--text-soft);margin-bottom:14px}
+.detail-meta-row span{display:flex;align-items:center;gap:3px}
+
+.audio-controls{display:flex;gap:8px;margin-bottom:0}
+.audio-btn{flex:1;padding:12px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--primary);background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s}
+.audio-btn.playing{background:var(--primary);color:#fff}
+.audio-btn.slow{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.audio-btn.slow.playing{background:var(--teal);color:#fff}
+.audio-btn:active{transform:scale(0.97)}
+.stop-btn{flex:0.4;padding:12px 8px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);color:var(--text-soft);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.stop-btn:active{background:var(--border)}
+
+/* Story section */
+/* ===== Card Mode (Day 1 special) ===== */
+.cards-section{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);padding:16px 16px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.cards-label{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.card-group{margin-bottom:16px}
+.card-group:last-child{margin-bottom:0}
+.card-group-title{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px;padding-left:8px;border-left:3px solid var(--primary);display:flex;align-items:center;gap:6px}
+.card-group-title .cg-count{font-size:10px;font-weight:500;color:var(--text-soft);background:var(--border);padding:2px 7px;border-radius:10px}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-item{background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:flex-start;gap:8px;transition:all 0.15s}
+.card-item.playing{background:#FFF0EB;border-color:var(--primary);box-shadow:0 2px 8px rgba(255,122,89,0.15)}
+.card-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:1px;cursor:pointer}
+.card-body{flex:1;min-width:0}
+.card-en{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:3px;cursor:pointer}
+.card-zh{font-size:11px;color:var(--text-soft);line-height:1.4}
+
+/* Analysis section */
+.analysis-section{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.analysis-label{font-size:11px;font-weight:600;color:var(--teal);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.analysis-item{padding:10px 0;border-bottom:1px dashed var(--border)}
+.analysis-item:last-child{border-bottom:none;padding-bottom:0}
+.analysis-item:first-child{padding-top:0}
+.ai-title{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-title .ai-num{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.ai-title .ai-play{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;flex-shrink:0;color:var(--text-soft)}
+.ai-title .ai-play.playing{background:var(--primary);color:#fff}
+.ai-content{padding-left:26px}
+.ai-block{margin-bottom:6px}
+.ai-block:last-child{margin-bottom:0}
+.ai-label{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.ai-text{font-size:12px;color:var(--text);line-height:1.6}
+.ai-text .em{color:var(--primary);font-weight:600}
+.ai-text .sub{color:var(--text-soft);font-size:11px}
+.ai-text .quote{background:var(--accent-soft);padding:2px 5px;border-radius:3px;font-weight:600;font-size:11px;color:#856404}
+
+/* Knowledge points */
+.kp-section{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.kp-label{font-size:11px;font-weight:600;color:var(--teal);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.kp-list{display:flex;flex-direction:column;gap:10px}
+.kp-item{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.kp-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px}
+.kp-content{flex:1;min-width:0}
+.kp-term{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:2px}
+.kp-term .kp-type{font-size:10px;font-weight:500;color:var(--teal);background:var(--teal-soft);padding:1px 6px;border-radius:10px;margin-left:6px}
+.kp-meaning{font-size:12px;color:var(--text);line-height:1.5;margin-bottom:2px}
+.kp-note{font-size:11px;color:var(--text-soft);line-height:1.5}
+
+/* Check-in in detail */
+.checkin-section{margin-bottom:14px}
+.checkin-btn{width:100%;padding:13px 0;border-radius:var(--radius-sm);border:1.5px solid var(--teal);background:var(--teal-soft);color:var(--teal);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s}
+.checkin-btn:active{transform:scale(0.97)}
+.checkin-btn.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* Detail nav */
+.detail-nav{display:flex;gap:10px;padding:0 2px}
+.nav-btn{flex:1;padding:12px 0;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);color:var(--text-soft);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all 0.15s}
+.nav-btn.primary{border-color:var(--primary);background:var(--primary);color:#fff}
+.nav-btn:active{transform:scale(0.97)}
+
+/* ===== Task Page ===== */
+.task-page{padding:16px}
+.task-header{display:flex;align-items:center;gap:12px;padding:8px 0 16px}
+.task-header-icon{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent-soft),var(--primary-soft));display:flex;align-items:center;justify-content:center;font-size:24px}
+.task-header-info h2{font-size:18px;font-weight:700}
+.task-header-info p{font-size:12px;color:var(--text-soft);margin-top:2px}
+
+.task-week-bar{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.task-week-bar::-webkit-scrollbar{display:none}
+.tw-btn{flex-shrink:0;padding:8px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);font-size:12px;font-weight:500;color:var(--text-soft);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.tw-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.tw-btn.done{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+
+.task-day-list{display:flex;flex-direction:column;gap:10px}
+.td-card{background:var(--white);border-radius:var(--radius-sm);border:1.5px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);cursor:pointer;transition:all 0.15s}
+.td-card:active{transform:scale(0.98)}
+.td-card.completed{border-color:var(--teal);background:var(--teal-soft)}
+.td-left{display:flex;align-items:center;gap:8px;min-width:52px}
+.td-circle{min-width:36px;height:36px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text-soft);flex-shrink:0;padding:0 4px;white-space:nowrap}
+.td-circle.done{background:var(--teal);color:#fff}
+.td-circle.current{background:var(--primary);color:#fff;border:2px solid var(--primary-soft)}
+.td-circle.locked{background:var(--border);color:#ccc}
+.td-day-label{font-size:10px;color:var(--text-soft);font-weight:500}
+.td-info{flex:1;min-width:0}
+.td-info .td-title{font-size:13px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-info .td-sub{font-size:11px;color:var(--text-soft)}
+.td-right{font-size:14px;flex-shrink:0}
+
+/* ===== My Page ===== */
+.my-page{padding:20px}
+.my-hero{text-align:center;padding:24px 0 20px}
+.my-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px}
+.my-name{font-size:18px;font-weight:700;margin-bottom:2px}
+.my-subtitle{font-size:12px;color:var(--text-soft)}
+
+.streak-card{background:linear-gradient(135deg,var(--accent-soft),var(--primary-soft));border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:16px;border:1.5px solid var(--accent-soft)}
+.streak-num{font-size:42px;font-weight:800;color:var(--primary);line-height:1;margin-bottom:4px}
+.streak-label{font-size:13px;color:var(--text);font-weight:500;margin-bottom:12px}
+.streak-btn{padding:12px 32px;border-radius:25px;border:none;background:var(--primary);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 15px rgba(255,122,89,0.3);transition:all 0.15s}
+.streak-btn:active{transform:scale(0.95)}
+.streak-btn.done{background:var(--teal);box-shadow:0 4px 15px rgba(13,148,136,0.3)}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:var(--white);border-radius:var(--radius-sm);border:1.5px solid var(--border);padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-num{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:2px}
+.stat-label{font-size:11px;color:var(--text-soft)}
+
+.calendar-card{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--border);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-name{font-size:10px;color:var(--text-soft);text-align:center;font-weight:500}
+.cal-day{font-size:11px;text-align:center;padding:6px 0;border-radius:6px}
+.cal-day.checked{background:var(--primary);color:#fff;font-weight:600}
+.cal-day.today{border:1.5px solid var(--primary)}
+.cal-day.future{color:#ccc}
+
+/* ===== Community ===== */
+.community-page{padding:20px}
+.community-hero{text-align:center;padding:30px 0 20px}
+.community-icon{font-size:48px;margin-bottom:12px}
+.community-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.community-desc{font-size:13px;color:var(--text-soft);line-height:1.7;margin-bottom:18px}
+.community-cta{padding:14px 24px;border-radius:25px;border:none;background:var(--primary);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 15px rgba(255,122,89,0.3);transition:all 0.15s}
+.community-cta:active{transform:scale(0.95)}
+.community-features{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.cf-item{background:var(--white);border-radius:var(--radius-sm);border:1.5px solid var(--border);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:var(--shadow)}
+.cf-item .cf-icon{font-size:20px}
+
+/* ===== Bottom Nav ===== */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 calc(10px+var(--safe-bottom));z-index:100}
+.bottom-nav .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--text-soft);cursor:pointer;padding:2px 12px;transition:color 0.15s}
+.bottom-nav .nav-item .nav-icon{font-size:20px}
+.bottom-nav .nav-item.active{color:var(--primary)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+.fade-in{animation:fadeIn 0.25s ease}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:999;opacity:0;transition:opacity 0.25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<header class="app-header">
+  <button class="back-btn" id="backBtn" onclick="goBack()">‹</button>
+  <div class="brand">
+    <div class="brand-dot">🇪</div>
+    <h1>English Mama</h1>
+  </div>
+</header>
+
+<!-- HOME -->
+<div class="home-page" id="homePage">
+  <div class="home-hero fade-in">
+    <h2>每天一段英语口语<br>跟孩子自然开口说</h2>
+    <p>按生活场景组织的亲子英语口语，适合有英语底子、想开口陪孩子说英语的妈妈。每天5分钟，学一组表达，积累知识点。</p>
+  </div>
+
+  <div class="quick-actions fade-in">
+    <div class="scene-icons-strip" onclick="navigateTo('scene')">
+      <span class="scene-strip-icon">🏡</span>
+      <span class="scene-strip-label">生活场景</span>
+      <span class="scene-strip-sub">解锁更多</span>
+    </div>
+    <div class="quick-btn" onclick="doCheckin()">
+      <span class="qb-icon">✅</span>
+      <span class="qb-label">今日打卡</span>
+      <span class="qb-sub" id="qbCheckin">加载中...</span>
+    </div>
+    <div class="quick-btn" onclick="navigateTo('my')">
+      <span class="qb-icon">🔥</span>
+      <span class="qb-label">连续天数</span>
+      <span class="qb-sub" id="qbStreak">加载中...</span>
+    </div>
+  </div>
+
+  <div class="duration-card fade-in">
+    <div class="duration-label">累计学习</div>
+    <div class="duration-number" id="durationNumber">0</div>
+    <div class="duration-unit">分钟</div>
+  </div>
+
+  <div class="motivation-block fade-in">
+    <div class="motivation-en" id="motivationEn">Every little bit counts.</div>
+    <div class="motivation-zh" id="motivationZh">每一次努力都算数。</div>
+  </div>
+
+  <button class="start-btn fade-in" onclick="startToday()">Let's start 🚀</button>
+</div>
+
+<!-- SCENE PAGE -->
+<div class="scene-page" id="scenePage" style="display:none">
+  <div class="scene-header" id="sceneHeader"></div>
+  <div class="day-grid" id="dayGrid"></div>
+</div>
+
+<!-- DAY DETAIL -->
+<div class="day-detail-page" id="dayDetailPage" style="display:none"></div>
+
+<!-- TASK PAGE -->
+<div class="task-page" id="taskPage" style="display:none">
+  <div class="task-header">
+    <div class="task-header-icon">📂</div>
+    <div class="task-header-info">
+      <h2>全部场景</h2>
+      <p>6个生活场景 · 33天口语</p>
+    </div>
+  </div>
+  <div class="task-week-bar" id="taskWeekBar"></div>
+  <div class="task-day-list" id="taskDayList"></div>
+</div>
+
+<!-- MY PAGE -->
+<div class="my-page" id="myPage" style="display:none"></div>
+
+<!-- COMMUNITY -->
+<div class="community-page" id="communityPage" style="display:none"></div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" id="navHome" onclick="navigateTo('home')"><span class="nav-icon">🏠</span><span>首页</span></div>
+  <div class="nav-item" id="navTasks" onclick="navigateTo('scene')"><span class="nav-icon">📂</span><span>场景</span></div>
+  <div class="nav-item" id="navCommunity" onclick="navigateTo('community')"><span class="nav-icon">💬</span><span>社群</span></div>
+  <div class="nav-item" id="navMy" onclick="navigateTo('my')"><span class="nav-icon">👤</span><span>我的</span></div>
+</nav>
+
+<script>
+// ===== DATA: 33 DAYS OF STORIES =====
+const scenes = [
+  { id:"wake-up", name:"叫孩子起床", icon:"🌅", iconClass:"morning", desc:"场景一 · Day 1 · 解析1-7", priority:"P0" },
+  { id:"weather", name:"描述天气", icon:"🌤️", iconClass:"morning", desc:"场景二 · Day 2 · 解析8-9", priority:"P0" },
+  { id:"dress-up", name:"穿衣服", icon:"👗", iconClass:"play", desc:"场景三 · Day 3 · 解析待补充", priority:"P0" },
+  { id:"wash-up", name:"洗漱", icon:"🪥", iconClass:"bath", desc:"场景四 · Day 4 · 解析待补充", priority:"P0" }
+];
+
+const days = [
+  { day:1, sceneId:"wake-up", level:1, levelLabel:"Level 1", title:"叫孩子起床",
+    isCardMode:true,
+    cards:[{group:"叫孩子起床",items:[
+      {en:"Wakey! Wakey!", zh:"起床啦！起床啦！"},
+      {en:"Rise and shine!", zh:"太阳晒屁股啦！"},
+      {en:"Wake up!", zh:"起床啦！"},
+      {en:"It's time to wake up.", zh:"该起床咯"},
+      {en:"Get up!", zh:"起床啦！"},
+      {en:"It's time to get up.", zh:"该起床了"},
+      {en:"It's already 7 o'clock!", zh:"已经7点了！"},
+      {en:"Didn't you hear the alarm?", zh:"你听到闹钟响了吗？"},
+      {en:"Get out of bed.", zh:"赶紧给我下床。"},
+      {en:"It's getting late. Wake up!", zh:"要迟到了，快醒醒！"},
+      {en:"You'd better get up or you'll be late.", zh:"你最好起床，否则你会迟到的"},
+      {en:"Are you awake?", zh:"你醒了吗？"},
+      {en:"You finally got up.", zh:"你终于起来了"},
+      {en:"Good morning, cutie pie!", zh:"早上好，宝贝！"},
+      {en:"Did you sleep well?", zh:"睡得好吗？"},
+      {en:"How did you sleep last night?", zh:"昨晚睡得怎么样？"}
+    ]}],
+    analysis:[
+      {no:1, title:"起床打招呼",
+        blocks:[
+          {label:"英文",text:"Wakey! Wakey! Rise and shine!"},
+          {label:"中文",text:"起床啦！起床啦！太阳晒屁股啦！"},
+          {label:"解析",text:"\"Wakey! Wakey!\"是妈妈催促孩子起床时最常用的叠词催促，语气轻快活泼。\"Rise and shine!\"是英语口语中表示\"该起床了\"的经典表达，shine暗示阳光和早晨的活力。"},
+          {label:"关键词",text:"wakey = 起床(叠词) | rise and shine = 该起床了"}
+        ]},
+      {no:2, title:"时间提醒",
+        blocks:[
+          {label:"英文",text:"It's already 7 o'clock! Didn't you hear the alarm?"},
+          {label:"中文",text:"已经7点了！你听到闹钟响了吗？"},
+          {label:"解析",text:"\"It's already...\"是提醒时间的标准句型，already强调\"时间比预期要早\"。\"Didn't you hear...?\"是反义疑问句，表达\"你该听到了吧\"的惊讶语气，常用于催促。"},
+          {label:"关键词",text:"It's already... = 已经...了 | Didn't you hear = 你没听到吗"}
+        ]},
+      {no:3, title:"催促起床",
+        blocks:[
+          {label:"英文",text:"Get out of bed. It's getting late. Wake up!"},
+          {label:"中文",text:"赶紧下床。要迟到了，快醒醒！"},
+          {label:"解析",text:"\"Get out of bed\"比\"get up\"语气更强，直接指示\"下床\"这个动作。\"It's getting late\"是现在进行时，强调\"越来越晚了\"的动态过程。连续三个祈使句层层递进，是催促场景的典型结构。"},
+          {label:"关键词",text:"get out of bed = 下床 | It's getting late = 快迟到了"}
+        ]},
+      {no:4, title:"后果提示",
+        blocks:[
+          {label:"英文",text:"You'd better get up or you'll be late."},
+          {label:"中文",text:"你最好起床，否则你会迟到的"},
+          {label:"解析",text:"\"You'd better...\"是\"你最好……\"的建议句型，语气比\"should\"更强，带有轻微警告意味。\"or\"连接后果，是英语中表达\"否则……\"的地道方式，比\"otherwise\"更口语化。"},
+          {label:"关键词",text:"You'd better... = 你最好... | or = 否则"}
+        ]},
+      {no:5, title:"确认状态",
+        blocks:[
+          {label:"英文",text:"Are you awake? You finally got up. Good morning, cutie pie!"},
+          {label:"中文",text:"你醒了吗？你终于起来了。早上好，宝贝！"},
+          {label:"解析",text:"\"Are you awake?\"确认孩子是否真正清醒。\"finally\"表达\"终于\"，暗含\"等了很久\"的语气。\"cutie pie\"是对孩子的亲昵称呼，pie增加可爱的叠称效果，是英语妈妈对孩子的常见昵称。"},
+          {label:"关键词",text:"awake = 醒着的 | finally = 终于 | cutie pie = 小可爱"}
+        ]},
+      {no:6, title:"关心睡眠",
+        blocks:[
+          {label:"英文",text:"Did you sleep well? How did you sleep last night?"},
+          {label:"中文",text:"睡得好吗？昨晚睡得怎么样？"},
+          {label:"解析",text:"\"Did you sleep well?\"是起床后最常见的关心句型，用一般过去时。\"How did you sleep?\"是更详细的追问，询问睡眠质量。\"last night\"是固定时间状语，和\"yesterday night\"的区别在于\"last night\"更常用更地道。"},
+          {label:"关键词",text:"sleep well = 睡得好 | last night = 昨晚"}
+        ]},
+      {no:7, title:"晨间对话框架",
+        blocks:[
+          {label:"英文",text:"How did you sleep last night? + Wakey! Wakey!"},
+          {label:"中文",text:"昨晚睡得怎么样？起床啦！"},
+          {label:"解析",text:"早晨叫醒孩子的完整对话框架：先关心睡眠质量(sleep相关)，再催促起床(wake/get up相关)，最后用亲昵称呼建立情感连接(cutie/kiddo等)。注意英语中起床相关表达从亲切到催促有递进：Good morning → Wakey → Rise and shine → Get up → Get out of bed。"},
+          {label:"关键词",text:"对话框架 = 关心→催促→亲昵 | 语气递进 = 亲切→强烈"}
+        ]}
+    ],
+    story:'', knowledgePoints:[]},
+
+  { day:2, sceneId:"weather", level:1, levelLabel:"Level 1", title:"描述天气",
+    isCardMode:true,
+    cards:[{group:"描述天气",items:[
+      {en:"It's a little cold today.", zh:"今天有点冷"},
+      {en:"It's raining outside.", zh:"外面下雨了"},
+      {en:"Dress warm.", zh:"多穿一点哦"},
+      {en:"It might rain today.", zh:"今天可能会下雨"},
+      {en:"What a lovely day!", zh:"今天天气真好！"}
+    ]}],
+    analysis:[
+      {no:8, title:"描述当前天气",
+        blocks:[
+          {label:"英文",text:"It's a little cold today. It's raining outside. What a lovely day!"},
+          {label:"中文",text:"今天有点冷。外面下雨了。今天天气真好！"},
+          {label:"解析",text:"\"It's + 形容词\"是描述天气的核心句型，可以直接说温度(cold/hot/warm)或天气状态(raining/snowing)。\"a little\"表示\"有点\"，比\"very\"程度轻。\"What a lovely day!\"是感叹句结构\"What + a + 形容词 + 名词\"，用于表达对天气的赞叹。注意\"It's raining\"用现在进行时表示正在下雨。"},
+          {label:"关键词",text:"It's + 形容词 = 天气描述核心句型 | a little = 有点 | What a...! = 感叹句"}
+        ]},
+      {no:9, title:"天气预测与建议",
+        blocks:[
+          {label:"英文",text:"It might rain today. Dress warm."},
+          {label:"中文",text:"今天可能会下雨。多穿一点哦"},
+          {label:"解析",text:"\"might\"是情态动词，表示\"可能\"，用于不确定性的天气预测，比\"will\"程度更弱。\"Dress warm\"是省略句，完整形式是\"(You should) dress warm\"，口语中常省略主语和情态动词。\"warm\"在这里是副词用法，口语中常见。天气场景的实用结构：It's...(现状) + It might...(预测) + Dress/Bring...(建议)。"},
+          {label:"关键词",text:"might = 可能 | Dress warm = 多穿点(省略句)"}
+        ]}
+    ],
+    story:'', knowledgePoints:[]},
+
+  { day:3, sceneId:"dress-up", level:1, levelLabel:"Level 1", title:"穿衣服",
+    isCardMode:true,
+    cards:[{group:"穿衣服",items:[
+      {en:"Let's get dressed.", zh:"来穿衣服吧"},
+      {en:"What do you want to wear?", zh:"你想穿啥？"},
+      {en:"Get dressed.", zh:"把衣服穿上"},
+      {en:"Put your PJs away.", zh:"把睡衣收好"},
+      {en:"Make your bed.", zh:"整理一下床铺"},
+      {en:"Fold up your quilt.", zh:"把被子叠一下吧"},
+      {en:"Wash your face.", zh:"洗洗脸"}
+    ]}],
+    analysis:[],
+    story:'', knowledgePoints:[]},
+
+  { day:4, sceneId:"wash-up", level:1, levelLabel:"Level 1", title:"洗漱",
+    isCardMode:true,
+    cards:[{group:"洗漱",items:[
+      {en:"Brush your teeth.", zh:"刷刷牙"},
+      {en:"Brush up and down.", zh:"上下都刷刷"},
+      {en:"Spit it out.", zh:"把水吐掉吧"},
+      {en:"Let me brush your hair.", zh:"我来帮你梳头"}
+    ]}],
+    analysis:[],
+    story:'', knowledgePoints:[]}
+];
+
+// ===== STATE =====
+let currentScene = null;
+let currentDay = null;
+let isPlaying = false;
+let currentUtterance = null;
+let currentSceneId = 'wake-up'; // selected scene in bottom nav "场景"
+let currentPage = 'home';
+
+// ===== STORAGE =====
+function getStorage(key, def){try{return JSON.parse(localStorage.getItem('emm2_'+key))||def}catch{return def}}
+function setStorage(key, val){try{localStorage.setItem('emm2_'+key,JSON.stringify(val))}catch{}}
+
+function getTodayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+
+function getCheckins(){return getStorage('checkins',{})}
+function getCompletedTasks(){return getStorage('completed_tasks',[])}
+function getLearnedDays(){return getStorage('learned_days',[])}
+
+function doCheckin(){
+  const key=getTodayKey(),checkins=getCheckins();
+  if(checkins[key]){showToast('✅ 今天已经打卡啦！');return}
+  checkins[key]=true;setStorage('checkins',checkins);
+  showToast('🎉 打卡成功！明天继续！');refreshAll();
+  playCelebrateSound();
+  burstConfetti();
+}
+
+// ===== CELEBRATION SOUND (Web Audio API - no external file needed) =====
+function playCelebrateSound(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    // Play a rising 4-note arpeggio: C5, E5, G5, C6
+    const notes=[523.25,659.25,783.99,1046.50];
+    const start=ctx.currentTime;
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type='sine';
+      osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0,start+i*0.1);
+      gain.gain.linearRampToValueAtTime(0.15,start+i*0.1+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001,start+i*0.1+0.4);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start+i*0.1);
+      osc.stop(start+i*0.1+0.4);
+    });
+    // Add a sparkle
+    const sparkle=ctx.createOscillator();
+    const spGain=ctx.createGain();
+    sparkle.type='triangle';
+    sparkle.frequency.value=1800;
+    spGain.gain.setValueAtTime(0,start+0.5);
+    spGain.gain.linearRampToValueAtTime(0.06,start+0.52);
+    spGain.gain.exponentialRampToValueAtTime(0.001,start+0.9);
+    sparkle.connect(spGain).connect(ctx.destination);
+    sparkle.start(start+0.5);
+    sparkle.stop(start+0.9);
+  }catch(e){}
+}
+
+// ===== CONFETTI BURST =====
+function burstConfetti(){
+  const colors=['#FF7A59','#4ECDC4','#FFD93D','#6C5CE7','#A8E6CF','#FF6B6B'];
+  const container=document.createElement('div');
+  container.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;overflow:hidden';
+  document.body.appendChild(container);
+  for(let i=0;i<60;i++){
+    const conf=document.createElement('div');
+    const size=Math.random()*8+4;
+    const left=Math.random()*100;
+    const delay=Math.random()*0.3;
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const rotation=Math.random()*720-360;
+    conf.style.cssText=`position:absolute;top:-10px;left:${left}%;width:${size}px;height:${size*0.6}px;background:${color};border-radius:2px;opacity:0;animation:confettiFall ${1.5+Math.random()}s ease-out ${delay}s forwards;transform:rotate(${rotation}deg)`;
+    container.appendChild(conf);
+  }
+  setTimeout(()=>container.remove(),3000);
+}
+
+function calcStreak(){
+  const checkins=getCheckins(),today=new Date();let d=new Date(today),streak=0;
+  const todayKey=getTodayKey();
+  if(!checkins[todayKey])d.setDate(d.getDate()-1);
+  while(true){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(checkins[k]){streak++;d.setDate(d.getDate()-1)}else break}
+  return streak;
+}
+
+function currentWeekIndex(){const t=new Date();const w=Math.ceil((t.getDate()-1)/7);return w%4||4}
+
+function switchScene(sceneId){currentSceneId=sceneId;renderTasks()}
+
+function markDayLearned(dayNum){
+  const learned=getLearnedDays();
+  if(!learned.includes(dayNum)){learned.push(dayNum);setStorage('learned_days',learned)}
+}
+
+function isDayLearned(dayNum){return getLearnedDays().includes(dayNum)}
+
+// ===== NAV =====
+function navigateTo(target){
+  currentPage=target;
+  ['homePage','scenePage','dayDetailPage','taskPage','myPage','communityPage'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('backBtn').style.display='none';
+  ['navHome','navTasks','navCommunity','navMy'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  if(target==='home'){document.getElementById('homePage').style.display='block';document.getElementById('navHome').classList.add('active')}
+  else if(target==='tasks'){document.getElementById('taskPage').style.display='block';document.getElementById('navTasks').classList.add('active');renderTasks()}
+  else if(target==='community'){document.getElementById('communityPage').style.display='block';document.getElementById('navCommunity').classList.add('active');renderCommunity()}
+  else if(target==='my'){document.getElementById('myPage').style.display='block';document.getElementById('navMy').classList.add('active');renderMyPage()}
+  else if(target==='scene'){document.getElementById('scenePage').style.display='block';document.getElementById('navTasks').classList.add('active');document.getElementById('backBtn').style.display='block';renderSceneDays()}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBack(){
+  stopTTS();
+  if(document.getElementById('dayDetailPage').style.display!=='none'){currentPage='scene';navigateTo('scene');return}
+  if(document.getElementById('scenePage').style.display!=='none'){navigateTo('home');return}
+  if(['tasks','community','my'].includes(currentPage)){navigateTo('home');return}
+  navigateTo('home');
+}
+
+// ===== RENDER HOME =====
+function renderSceneGrid(){
+  const grid=document.getElementById('sceneGrid');
+  grid.innerHTML=scenes.map(s=>{
+    const cnt=days.filter(d=>d.sceneId===s.id).length;
+    return `<div class="scene-card" onclick="openScene('${s.id}')">
+      <div class="scene-icon ${s.iconClass}">${s.icon}</div>
+      <div class="scene-name">${s.name}</div>
+      <div class="scene-count">${cnt}天故事</div>
+      <div class="scene-tag ${s.priority.toLowerCase()}">${s.priority}</div>
+    </div>`
+  }).join('');
+}
+
+function startToday(){
+  // Find current day based on streak
+  const learned=getLearnedDays();
+  const nextDay=learned.length+1;
+  if(nextDay>33){showToast('🎉 全部学完啦！可以回头复习');return}
+  openDay(nextDay);
+}
+
+function renderTodayCard(){
+  const learned=getLearnedDays();
+  const nextDay=Math.min(learned.length+1,33);
+  const day=days.find(d=>d.day===nextDay);
+  if(!day)return;
+  const scene=scenes.find(s=>s.id===day.sceneId);
+  const done=isDayLearned(day.day);
+  const card=document.getElementById('todayCard');
+  card.innerHTML=`
+    <div class="today-day-num">Day ${day.day}</div>
+    <div class="today-info">
+      <div class="today-label">${done?'✅ 已学习':'📖 今日推荐'}</div>
+      <div class="today-title">${day.title}</div>
+      <div class="today-scene">${scene.icon} ${scene.name} · ${day.levelLabel}</div>
+      <div class="today-level">知识点 ${day.knowledgePoints.length} 个 · 点击学习</div>
+    </div>
+    <div class="today-arrow">›</div>`;
+}
+
+// ===== RENDER SCENE =====
+function openScene(sceneId){
+  currentScene=sceneId;currentPage='scene';
+  document.getElementById('homePage').style.display='none';
+  document.getElementById('scenePage').style.display='block';
+  document.getElementById('dayDetailPage').style.display='none';
+  document.getElementById('taskPage').style.display='none';
+  document.getElementById('myPage').style.display='none';
+  document.getElementById('communityPage').style.display='none';
+  document.getElementById('backBtn').style.display='block';
+  ['navHome','navTasks','navCommunity','navMy'].forEach(id=>document.getElementById(id).classList.remove('active'));
+
+  const scene=scenes.find(s=>s.id===sceneId);
+  document.getElementById('sceneHeader').innerHTML=`
+    <div class="big-icon"><span>${scene.icon}</span></div>
+    <div class="scene-header-info"><h2>${scene.name}</h2><p>${scene.desc}</p></div>`;
+  renderDayList();
+}
+
+// ===== RENDER SCENE (all days grid) =====
+function renderSceneDays(){
+  const grid=document.getElementById('dayGrid');
+  const allDays=days.sort((a,b)=>a.day-b.day);
+  const learned=getLearnedDays();
+  const learnedCount=learned.length;
+
+  // find the highest unlocked day: all days up to and including the highest learned day are unlocked
+  let highestLearned=Math.max(0,...learned); // 0 if nothing learned
+  // the "current" day is the first unlearned day
+  let currentDay=1;
+  for(let i=1;i<=33;i++){if(!learned.includes(i)){currentDay=i;break}}
+
+  // header with progress
+  document.getElementById('sceneHeader').innerHTML=`
+    <h2>🌅 每日口语</h2>
+    <p>每天5分钟，33天养成开口说英语的习惯</p>
+    <div class="scene-progress">
+      <div class="scene-progress-bar"><div class="scene-progress-fill" style="width:${(learnedCount/33)*100}%"></div></div>
+      <span class="scene-progress-text">${learnedCount}/33</span>
+    </div>`;
+
+  const sceneIcons={wake:'🌅',eat:'🍽️',play:'🎨',out:'🌿',bath:'🛁',bed:'🌙'};
+
+  grid.innerHTML=allDays.map(d=>{
+    const done=learned.includes(d.day);
+    const isCurrent=!done && d.day===currentDay;
+    const locked=!done && !isCurrent;
+    let cls='day-cell';
+    if(done)cls+=' done';
+    else if(isCurrent)cls+=' current';
+    else cls+=' locked';
+
+    const emoji=sceneIcons[d.sceneId]||'📖';
+    const onclick=isCurrent||done?`onclick="openDay(${d.day})"`:'';
+
+    let inner='';
+    if(done){
+      inner=`<div class="day-badge">DAY ${d.day}</div><div class="day-emoji">${emoji}</div><div class="day-num">✓</div><div class="day-status">已掌握</div>`;
+    } else if(isCurrent){
+      inner=`<div class="day-badge">DAY ${d.day}</div><div class="day-emoji">${emoji}</div><div class="day-num">${d.day}</div><div class="day-status">🚀 学起来</div>`;
+    } else {
+      inner=`<div class="day-badge">DAY ${d.day}</div><div class="day-lock">🔒</div><div class="day-num" style="font-size:16px">${d.day}</div><div class="day-status">完成前一天解锁</div>`;
+    }
+
+    return `<div class="${cls}" ${onclick}>${inner}</div>`;
+  }).join('');
+}
+
+// ===== RENDER DAY DETAIL =====
+function openDay(dayNum){
+  const day=days.find(d=>d.day===dayNum);if(!day)return;
+  currentDay=dayNum;currentPage='card';
+  ['homePage','scenePage','taskPage','myPage','communityPage'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('dayDetailPage').style.display='block';
+  document.getElementById('backBtn').style.display='block';
+  ['navHome','navTasks','navCommunity','navMy'].forEach(id=>document.getElementById(id).classList.remove('active'));
+
+  const scene=scenes.find(s=>s.id===day.sceneId);
+  const tagClass='l'+day.level;
+  const done=isDayLearned(day.day);
+
+  const page=document.getElementById('dayDetailPage');
+
+  // Card mode (Day 1 special)
+    if(day.isCardMode){
+      // Build sequential card list with global index
+      let allCards=[];let globalIdx=1;
+      day.cards.forEach((grp,gi)=>{
+        grp.items.forEach((card,ci)=>{
+          allCards.push({gi,ci,en:card.en,zh:card.zh,num:globalIdx++});
+        });
+      });
+
+      let cardHtml='';
+      day.cards.forEach((grp,gi)=>{
+        cardHtml+=`<div class="card-group">
+          <div class="card-group-title">${grp.group}<span class="cg-count">${grp.items.length}句</span></div>
+          <div class="card-grid">
+            ${grp.items.map((card,ci)=>{
+              const gc=allCards.find(a=>a.gi===gi&&a.ci===ci);
+              return `<div class="card-item" id="card-${gi}-${ci}">
+                <div class="card-num" onclick="playCardAudio(${gi},${ci})">${gc?gc.num:ci+1}</div>
+                <div class="card-body">
+                  <div class="card-en" onclick="playCardAudio(${gi},${ci})">${card.en}</div>
+                  <div class="card-zh">${card.zh}</div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      });
+
+    let analysisHtml='';
+    (day.analysis||[]).forEach((item,ai)=>{
+      analysisHtml+=`<div class="analysis-item">
+        <div class="ai-title">
+          <span class="ai-num">${item.no}</span>
+          <span>${item.title}</span>
+          <span class="ai-play" onclick="playAnalysisAudio(${ai})">▶</span>
+        </div>
+        <div class="ai-content">
+          ${item.blocks.map(b=>`<div class="ai-block">
+            ${b.label?`<div class="ai-label">${b.label}</div>`:''}
+            <div class="ai-text">${b.text||''}</div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    });
+
+    let totalCards=0;
+    (day.cards||[]).forEach(g=>totalCards+=g.items.length);
+
+    let analysisSectionHtml='';
+    if((day.analysis||[]).length>0){
+      analysisSectionHtml=`<div class="analysis-section">
+        <div class="analysis-label">🔍 知识点解析</div>
+        ${analysisHtml}
+      </div>`;
+    }
+
+    page.innerHTML=`
+      <div class="detail-scene-bar"><span>${scene.icon} ${scene.name}</span><span class="arrow">›</span><span>Day ${day.day} · ${day.title}</span></div>
+      <div class="detail-header">
+        <h2>${day.title}</h2>
+        <div class="detail-meta">场景：${scene.name} · Day ${day.day} · ${totalCards}张卡片</div>
+        <div class="audio-controls">
+          <button class="audio-btn" id="playNormal" onclick="playDetail('normal')"><span>▶</span> 正常语速</button>
+          <button class="audio-btn slow" id="playSlow" onclick="playDetail('slow')"><span>▶</span> 慢速</button>
+          <button class="stop-btn" onclick="stopTTS()">⏹</button>
+        </div>
+      </div>
+      <div class="cards-section">
+        <div class="cards-label">🗂 跟读卡片（共${totalCards}句，点击可播放）</div>
+        ${cardHtml}
+      </div>
+      ${analysisSectionHtml}
+      <div class="checkin-section">
+        <button class="checkin-btn ${done?'done':''}" onclick="completeDay(${day.day})">
+          ${done?'✅ 已学习':'📝 标记为已学习'}
+        </button>
+      </div>
+      <div class="detail-nav">
+        <button class="nav-btn" onclick="navigateDay(-1)">‹ 上一篇</button>
+        <button class="nav-btn primary" onclick="navigateDay(1)">下一篇 ›</button>
+      </div>`;
+  }
+  // Normal story mode
+  else{
+    let storyHtml=day.story.replace(/'/g,"&#39;");
+    day.knowledgePoints.forEach(kp=>{
+      const escaped=kp.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      storyHtml=storyHtml.replace(new RegExp(`(?<![a-zA-Z])${escaped}(?![a-zA-Z])`,'gi'),`<span class="hl">${kp.term}</span>`);
+    });
+    const sentences=storyHtml.split(/(?<=[.!?])\s+/).filter(s=>s.trim());
+    storyHtml=sentences.map(s=>{
+      s=s.replace(/\*([^*]+)\*/g,'<span class="action">$1</span>');
+      return `<p>${s}</p>`;
+    }).join('');
+
+    page.innerHTML=`
+      <div class="detail-scene-bar"><span>${scene.icon} ${scene.name}</span><span class="arrow">›</span><span>Day ${day.day} · ${day.title}</span></div>
+      <div class="detail-header">
+        <h2>${day.title}</h2>
+        <div class="detail-meta-row"><span>📅 Day ${day.day}</span><span>📚 ${scene.name}</span><span>🔑 ${day.knowledgePoints.length}个知识点</span></div>
+        <div class="audio-controls">
+          <button class="audio-btn" id="playNormal" onclick="playDetail('normal')"><span>▶</span> 正常语速</button>
+          <button class="audio-btn slow" id="playSlow" onclick="playDetail('slow')"><span>▶</span> 慢速</button>
+          <button class="stop-btn" onclick="stopTTS()">⏹</button>
+        </div>
+      </div>
+      <div class="story-section">
+        <div class="story-label">📖 今日故事</div>
+        <div class="story-text">${storyHtml}</div>
+      </div>
+      <div class="kp-section">
+        <div class="kp-label">🔑 知识点解析</div>
+        <div class="kp-list">
+          ${day.knowledgePoints.map((kp,i)=>`
+            <div class="kp-item">
+              <div class="kp-num">${i+1}</div>
+              <div class="kp-content">
+                <div class="kp-term">${kp.term}<span class="kp-type">${kp.type}</span></div>
+                <div class="kp-meaning">${kp.meaning}</div>
+                <div class="kp-note">${kp.note}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="checkin-section">
+        <button class="checkin-btn ${done?'done':''}" onclick="completeDay(${day.day})">
+          ${done?'✅ 已学习':'📝 标记为已学习'}
+        </button>
+      </div>
+      <div class="detail-nav">
+        <button class="nav-btn" onclick="navigateDay(-1)">‹ 上一篇</button>
+        <button class="nav-btn primary" onclick="navigateDay(1)">下一篇 ›</button>
+      </div>`;
+  }
+  markDayLearned(day.day);
+}
+
+function playCardAudio(gi,ci){
+  const day=days.find(d=>d.day===currentDay);if(!day)return;
+  const card=day.cards[gi].items[ci];if(!card)return;
+  stopTTS();
+  // Highlight
+  document.querySelectorAll('.card-item.playing').forEach(el=>el.classList.remove('playing'));
+  const el=document.getElementById('card-'+gi+'-'+ci);
+  if(el)el.classList.add('playing');
+  const utter=new SpeechSynthesisUtterance(card.en);
+  utter.lang='en-US';utter.rate=1.0;utter.pitch=1.1;
+  const voice=selectFemaleVoice();
+  if(voice){utter.voice=voice;utter.voiceURI=voice.voiceURI||''}
+  utter.onend=()=>{if(el)el.classList.remove('playing')};
+  utter.onerror=()=>{if(el)el.classList.remove('playing')};
+  window.speechSynthesis.speak(utter);
+}
+
+function playAnalysisAudio(ai){
+  const day=days.find(d=>d.day===currentDay);if(!day)return;
+  const item=day.analysis[ai];if(!item)return;
+  stopTTS();
+  const texts=item.blocks.filter(b=>b.text).map(b=>b.text.replace(/<br>/g,' '));
+  const btn=event.currentTarget;
+  btn.classList.add('playing');isPlaying=true;
+  let i=0;
+  (function speak(){
+    if(!isPlaying||i>=texts.length){btn.classList.remove('playing');isPlaying=false;return}
+    const utter=new SpeechSynthesisUtterance(texts[i]);
+    utter.lang='en-US';utter.rate=0.9;utter.pitch=1.0;
+    const voice=selectFemaleVoice();
+    if(voice){utter.voice=voice;utter.voiceURI=voice.voiceURI||''}
+    utter.onend=()=>{i++;setTimeout(speak,500)};
+    utter.onerror=()=>{btn.classList.remove('playing');isPlaying=false};
+    window.speechSynthesis.speak(utter);
+  })();
+}
+
+function navigateDay(dir){
+  const next=currentDay+dir;
+  if(next<1){showToast('已经是第一篇啦 🏁');return}
+  if(next>33){showToast('已经是最后一篇啦 🎉');return}
+  stopTTS();openDay(next);window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function completeDay(dayNum){
+  markDayLearned(dayNum);
+  const btn=document.querySelector('.checkin-btn');
+  if(btn){btn.classList.add('done');btn.innerHTML='✅ 已学习'}
+  showToast('🎉 学习进度已记录！');
+}
+
+// ===== TTS =====
+function playDetail(speed){
+  const day=days.find(d=>d.day===currentDay);if(!day)return;
+  const btn=speed==='normal'?document.getElementById('playNormal'):document.getElementById('playSlow');
+  document.getElementById('playNormal').classList.remove('playing');
+  document.getElementById('playSlow').classList.remove('playing');
+  stopTTS();
+  // Split story into sentences for TTS
+  const sentences=day.story.split(/(?<=[.!?])\s+/).filter(s=>s.trim());
+  playSequence(sentences,speed,btn);
+}
+
+function selectFemaleVoice(){
+  const voices=window.speechSynthesis.getVoices();
+  const femaleHints=['Samantha','Google US English','Google US English Female','Microsoft Hazel','Zira','Google UK English Female','Microsoft Heidi'];
+  const female=voices.find(v=>femaleHints.some(h=>v.name.includes(h))||v.name.toLowerCase().includes('female'));
+  if(female)return female;
+  const english=voices.filter(v=>v.lang.startsWith('en-US'));
+  if(english.length>0)return english[0];
+  return null;
+}
+function playSequence(texts,speed,btn){
+  if(!('speechSynthesis' in window)){showToast('您的浏览器不支持语音合成');return}
+  const voice=selectFemaleVoice();
+  btn.classList.add('playing');isPlaying=true;
+  const rate=speed==='slow'?0.7:1.0;let i=0;
+  (function speak(){
+    if(!isPlaying||i>=texts.length){btn.classList.remove('playing');isPlaying=false;return}
+    const utter=new SpeechSynthesisUtterance(texts[i]);
+    utter.lang='en-US';utter.rate=rate;utter.pitch=1.1;
+    if(voice){utter.voice=voice;utter.voiceURI=voice.voiceURI||''}
+    utter.onend=()=>{i++;setTimeout(speak,400)};
+    utter.onerror=()=>{btn.classList.remove('playing');isPlaying=false};
+    currentUtterance=utter;window.speechSynthesis.speak(utter);
+  })();
+}
+
+function stopTTS(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  isPlaying=false;
+  const nb=document.getElementById('playNormal'),sb=document.getElementById('playSlow');
+  if(nb)nb.classList.remove('playing');
+  if(sb)sb.classList.remove('playing');
+}
+
+// ===== TASK PAGE =====
+function renderTasks(){
+  const wkBar=document.getElementById('taskWeekBar');
+  wkBar.innerHTML=scenes.map(s=>`
+    <div class="tw-btn ${s.id===currentSceneId?'active':''}" onclick="switchScene('${s.id}')">
+      ${s.icon} ${s.name}
+    </div>`).join('');
+
+  const scene=scenes.find(s=>s.id===currentSceneId);
+  const sceneDays=days.filter(d=>d.sceneId===scene.id).sort((a,b)=>a.day-b.day);
+  const dayList=document.getElementById('taskDayList');
+  dayList.innerHTML=sceneDays.map(d=>{
+    const done=isDayLearned(d.day);
+    return `<div class="td-card ${done?'completed':''}" onclick="openDay(${d.day})">
+      <div class="td-left">
+        <div class="td-circle ${done?'done':''}">
+          ${done?'✓':'Day '+d.day}
+        </div>
+      </div>
+      <div class="td-info">
+        <div class="td-title">${d.title}</div>
+        <div class="td-sub">${d.knowledgePoints.length}个知识点</div>
+      </div>
+      <div class="td-right">${done?'✅':''}</div>
+    </div>`
+  }).join('');
+}
+
+// ===== MY PAGE =====
+function renderMyPage(){
+  const checkins=getCheckins();
+  const streak=calcStreak();
+  const todayKey=getTodayKey();
+  const todayDone=!!checkins[todayKey];
+  const now=new Date();const year=now.getFullYear(),month=now.getMonth()+1;
+  const daysInMonth=new Date(year,month,0).getDate();
+  const firstDay=new Date(year,month-1,1).getDay();
+  let calDays='';
+  for(let d=0;d<firstDay;d++)calDays+='<div class="cal-day"></div>';
+  for(let d=1;d<=daysInMonth;d++){
+    const key=`${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const cls=checkins[key]?'checked':(d===now.getDate()?'today':(d>now.getDate()?'future':''));
+    calDays+=`<div class="cal-day ${cls}">${d}</div>`;
+  }
+  const stats=getStats();
+  document.getElementById('myPage').innerHTML=`
+    <div class="my-hero">
+      <div class="my-avatar">👩‍👧</div>
+      <div class="my-name">英语妈妈</div>
+      <div class="my-subtitle">坚持每一天的妈妈</div>
+    </div>
+    <div class="streak-card">
+      <div class="streak-num">🔥 ${streak}</div>
+      <div class="streak-label">连续打卡天数</div>
+      <button class="streak-btn ${todayDone?'done':''}" onclick="doCheckin()">
+        ${todayDone?'✅ 今天已打卡':'📝 今天打卡'}
+      </button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">${stats.totalCheckins}</div><div class="stat-label">总打卡天数</div></div>
+      <div class="stat-card"><div class="stat-num">${stats.daysLearned}</div><div class="stat-label">已学内容</div></div>
+      <div class="stat-card"><div class="stat-num">${stats.kpCount}</div><div class="stat-label">知识点</div></div>
+    </div>
+    <div class="calendar-card">
+      <div class="cal-header"><span>${year}年${month}月</span></div>
+      <div class="cal-grid">
+        <div class="cal-day-name">一</div><div class="cal-day-name">二</div><div class="cal-day-name">三</div>
+        <div class="cal-day-name">四</div><div class="cal-day-name">五</div><div class="cal-day-name">六</div><div class="cal-day-name">日</div>
+        ${calDays}
+      </div>
+    </div>`;
+}
+
+function getStats(){
+  const checkins=getCheckins();
+  const learned=getLearnedDays();
+  let kpCount=0;
+  learned.forEach(dn=>{const d=days.find(x=>x.day===dn);if(d)kpCount+=d.knowledgePoints.length});
+  return{totalCheckins:Object.keys(checkins).length,daysLearned:learned.length,kpCount};
+}
+
+// ===== COMMUNITY =====
+function renderCommunity(){
+  document.getElementById('communityPage').innerHTML=`
+    <div class="community-hero">
+      <div class="community-icon">💬</div>
+      <div class="community-title">妈妈英语社群</div>
+      <div class="community-desc">加入我们的妈妈英语社群<br>和其他妈妈一起练习口语，互相鼓励</div>
+      <button class="community-cta" onclick="showToast('📱 扫码加入社群')">加入社群</button>
+    </div>
+    <div class="community-features">
+      <div class="cf-item"><span class="cf-icon">🗣</span><div><strong>每日口语打卡</strong><br><span style="font-size:11px;color:var(--text-soft)">在社群里晒你今天说过的英语</span></div></div>
+      <div class="cf-item"><span class="cf-icon">📖</span><div><strong>口语分享</strong><br><span style="font-size:11px;color:var(--text-soft)">分享你和孩子的英语时刻</span></div></div>
+      <div class="cf-item"><span class="cf-icon">🏆</span><div><strong>挑战活动</strong><br><span style="font-size:11px;color:var(--text-soft)">每周主题挑战，坚持7天</span></div></div>
+      <div class="cf-item"><span class="cf-icon">💡</span><div><strong>互助答疑</strong><br><span style="font-size:11px;color:var(--text-soft)">有不会说的场景？群里问一问</span></div></div>
+    </div>`;
+}
+
+// ===== TOAST =====
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+// ===== REFRESH =====
+function refreshAll(){
+  const checkins=getCheckins(),todayKey=getTodayKey(),todayDone=!!checkins[todayKey];
+  const streak=calcStreak();
+  renderDuration();
+  document.getElementById('qbCheckin').textContent = todayDone ? '已打卡 ✓' : '尚未打卡';
+  document.getElementById('qbStreak').textContent = streak + ' 天';
+}
+
+function renderHomeCalendar(){
+  const cal=document.getElementById('homeCalendar');
+  if(!cal)return;
+  const now=new Date();
+  const year=now.getFullYear(),month=now.getMonth();
+  const today=now.getDate();
+  const learned=getLearnedDays();
+  const learnedSet=new Set(learned);
+  // find day index in program based on days since epoch for this month
+  const monthStart=new Date(year,month,1);
+  const baseEpoch=Math.round(monthStart.getTime()/86400000);
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const prevDays=new Date(year,month,0).getDate();
+  const weekdays=['日','一','二','三','四','五','六'];
+  let html='<div class="cal-header-row"><span>'+year+'年'+(month+1)+'月</span><span>'+learned.length+'/33</span></div>';
+  html+='<div class="cal-weekdays">';
+  weekdays.forEach(d=>html+=`<span>${d}</span>`);
+  html+='</div><div class="cal-grid">';
+  // previous month padding
+  for(let i=0;i<firstDay;i++){
+    const d=prevDays-firstDay+1+i;
+    html+=`<div class="cal-cell other-month">${d}</div>`;
+  }
+  // current month
+  for(let d=1;d<=daysInMonth;d++){
+    let cls='cal-cell';
+    if(d===today){cls+=' today';}
+    else if(learnedSet.has(d)){cls+=' done';}
+    const onclick=`onclick="openDay(${d<=33?d:0})"`;
+    html+=`<div class="${cls}" ${onclick}>${d}</div>`;
+  }
+  // next month fill
+  const totalCells=firstDay+daysInMonth;
+  const fill=totalCells%7===0?0:7-(totalCells%7);
+  for(let d=1;d<=fill;d++){
+    html+=`<div class="cal-cell other-month">${d}</div>`;
+  }
+  html+='</div>';
+  cal.innerHTML=html;
+}
+
+function renderDuration(){
+  const el=document.getElementById('durationNumber');
+  if(!el)return;
+  const learned=getLearnedDays();
+  el.textContent=learned.length*5;
+}
+
+// ===== INIT =====
+refreshAll();
+</script>
+</body>
+</html>
